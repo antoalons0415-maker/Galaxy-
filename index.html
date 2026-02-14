@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxia Eterna - J Antonio & Nahomy</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at center, #140028, #000010);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .universo {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    /* Galaxia central */
+    .galaxia {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 350px;
+        height: 350px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, #ff66cc55, #66009922, transparent);
+        animation: rotarGalaxia 60s linear infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 0 80px #ff66cc88;
+    }
+
+    .nombres {
+        font-size: 1.8em;
+        text-shadow: 0 0 20px #ff99ff, 0 0 40px #ff66cc;
+        animation: brillo 3s infinite alternate;
+    }
+
+    @keyframes rotarGalaxia {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes brillo {
+        from { opacity: 0.8; }
+        to { opacity: 1; }
+    }
+
+    /* Frases */
+    .estrella-frase {
+        position: absolute;
+        font-size: 0.9em;
+        color: #ffd6ff;
+        text-shadow: 0 0 6px #ff99ff;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.6s ease;
+    }
+
+    .brillo-extra {
+        color: #ffffff;
+        text-shadow: 0 0 15px #ffffff, 0 0 30px #ff66cc, 0 0 50px #ff99ff;
+        transform: scale(1.3);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="universo">
+    <div class="galaxia">
+        <div class="nombres">
+            J Antonio ❤️ Nahomy <br>
+            Nuestro Amor Infinito
+        </div>
+    </div>
+</div>
+
+<script>
+    const frases = [
+        "Eres mi destino","Contigo todo es mágico","Tu sonrisa ilumina mi mundo",
+        "Mi corazón late por ti","Eres mi sueño cumplido","Siempre tú",
+        "Mi lugar favorito es contigo","Eres mi eternidad","Nuestro amor es infinito",
+        "Eres mi milagro","Te elegiría mil veces","Mi paz eres tú",
+        "Eres mi hogar","Mi universo empieza en ti","Siempre juntos",
+        "Eres mi felicidad","Mi razón de sonreír","Amarte es fácil",
+        "Eres mi estrella","Mi mejor historia","Mi vida cambió contigo",
+        "Eres mi suerte","Nuestro amor brilla","Eres mi inspiración",
+        "Mi sueño favorito","Contigo aprendí amar","Eres mi luz",
+        "Mi corazón es tuyo","Mi forever","Eres mi alegría",
+        "Mi alma te encontró","Nuestro destino era cruzarse","Eres mi poema",
+        "Mi abrazo favorito","Eres mi calma","Mi todo",
+        "Mi infinito","Eres mi latido","Nuestro amor es eterno",
+        "Te amo más cada día"
+    ];
+
+    const universo = document.querySelector(".universo");
+    const centroX = window.innerWidth / 2;
+    const centroY = window.innerHeight / 2;
+    const radio = 280;
+    let anguloBase = 0;
+
+    const estrellas = [];
+
+    frases.forEach((frase, i) => {
+        let estrella = document.createElement("div");
+        estrella.className = "estrella-frase";
+        estrella.innerText = frase;
+
+        estrella.addEventListener("click", (e) => {
+            e.stopPropagation();
+            estrella.classList.toggle("brillo-extra");
+        });
+
+        universo.appendChild(estrella);
+        estrellas.push({ elemento: estrella, angulo: (i / frases.length) * (2 * Math.PI) });
+    });
+
+    function animarOrbitas() {
+        anguloBase += 0.002;
+
+        estrellas.forEach(obj => {
+            let x = centroX + radio * Math.cos(obj.angulo + anguloBase);
+            let y = centroY + radio * Math.sin(obj.angulo + anguloBase);
+
+            obj.elemento.style.left = x + "px";
+            obj.elemento.style.top = y + "px";
+        });
+
+        requestAnimationFrame(animarOrbitas);
+    }
+
+    animarOrbitas();
+
+    window.addEventListener("resize", () => {
+        location.reload();
+    });
+</script>
+
+</body>
+</html>
